@@ -50,7 +50,7 @@ function home() {
 
   var card = el('div', 'card');
   card.appendChild(el('div', 'summary',
-    '<div class="summary-num">' + AR(doneCount) + '<span> / ' + AR(SETS.length) + '</span></div>' +
+    '<div class="summary-num">' + AR(doneCount) + '<span> من ' + AR(SETS.length) + '</span></div>' +
     '<div class="summary-text">' + (doneCount ? 'مجموعات خلصتها · ' + AR(correct) + ' صح من ' + AR(answered)
       : 'ابدأ بأي مجموعة، كل مجموعة ' + AR(SET_SIZE) + ' سؤال') + '</div>'));
   card.appendChild(el('div', 'bar', '<i style="width:' + Math.round(doneCount / SETS.length * 100) + '%"></i>'));
@@ -66,7 +66,7 @@ function home() {
     if (done) {
       var c = 0, cnt = 0;
       st.ans.forEach(function (a, j) { if (a != null) { cnt++; if (a === DATA[s.from + j].a) c++; } });
-      score = '<div class="set-score">' + AR(c) + ' / ' + AR(cnt) + '</div>';
+      score = '<div class="set-score">' + AR(c) + ' من ' + AR(cnt) + '</div>';
     } else {
       score = '<div class="set-score empty">' + (st ? 'كمّل' : 'ابدأ') + '</div>';
     }
@@ -106,7 +106,7 @@ function question() {
   var q = DATA[s.from + qi];
 
   var top = el('div', 'top');
-  var meta = el('div', 'top-meta', 'المجموعة ' + AR(run.set) + ' · <b>' + pair(qi + 1, total, ' / ') + '</b>');
+  var meta = el('div', 'top-meta', 'المجموعة ' + AR(run.set) + ' · <b>' + AR(qi + 1) + ' من ' + AR(total) + '</b>');
   var exit = el('button', 'round', '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>');
   exit.onclick = function () { store[run.set] = { ans: run.ans, done: false }; save(store); home(); };
   top.appendChild(meta); top.appendChild(exit);
@@ -179,7 +179,7 @@ function result(setN) {
   app.appendChild(top);
 
   var card = el('div', 'card res');
-  card.appendChild(el('div', 'res-num', AR(right) + '<span> / ' + AR(answered) + '</span>'));
+  card.appendChild(el('div', 'res-num', AR(right) + '<span> من ' + AR(answered) + '</span>'));
   card.appendChild(el('div', 'res-sub', wrong.length ? 'عندك ' + AR(wrong.length) + ' غلط في المجموعة دي' : 'مفيش ولا غلطة. تمام.'));
   app.appendChild(card);
 
