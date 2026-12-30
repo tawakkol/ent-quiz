@@ -27,6 +27,8 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 function clear() { app.innerHTML = ''; window.scrollTo(0, 0); }
+/* keep "1 / 30" and "1 – 30" reading left-to-right inside Arabic text */
+function pair(a, b, sep) { return '\u2066' + AR(a) + sep + AR(b) + '\u2069'; }
 
 /* ---------- home ---------- */
 function home() {
@@ -70,7 +72,7 @@ function home() {
     }
     b.innerHTML = '<div class="set-num">' + AR(s.n) + '</div>' +
       '<div class="set-body"><div class="set-title">المجموعة ' + AR(s.n) + '</div>' +
-      '<div class="set-meta">سؤال ' + AR(s.from + 1) + ' – ' + AR(s.to + 1) + ' · ' + AR(s.to - s.from + 1) + ' سؤال</div></div>' +
+      '<div class="set-meta">سؤال ' + pair(s.from + 1, s.to + 1, ' – ') + ' · ' + AR(s.to - s.from + 1) + ' سؤال</div></div>' +
       score;
     b.onclick = function () { start(s.n); };
     list.appendChild(b);
@@ -104,7 +106,7 @@ function question() {
   var q = DATA[s.from + qi];
 
   var top = el('div', 'top');
-  var meta = el('div', 'top-meta', 'المجموعة ' + AR(run.set) + ' · <b>' + AR(qi + 1) + '</b> / ' + AR(total));
+  var meta = el('div', 'top-meta', 'المجموعة ' + AR(run.set) + ' · <b>' + pair(qi + 1, total, ' / ') + '</b>');
   var exit = el('button', 'round', '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>');
   exit.onclick = function () { store[run.set] = { ans: run.ans, done: false }; save(store); home(); };
   top.appendChild(meta); top.appendChild(exit);
